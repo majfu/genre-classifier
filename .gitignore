@@ -1,0 +1,22 @@
+.DS_Store
+
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Ruff
+.ruff_cache
+
+# FMA data
+data/fma_small
+data/fma_metadata
+
+# ipynb
+.ipynb_checkpoints
