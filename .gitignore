@@ -17,6 +17,7 @@ wheels/
 # FMA data
 data/fma_small
 data/fma_metadata
+data/spectrograms
 
 # ipynb
 .ipynb_checkpoints
