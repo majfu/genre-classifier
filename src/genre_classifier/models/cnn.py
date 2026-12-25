@@ -1,13 +1,16 @@
 from enum import IntEnum
 
+import torch
 from torch import nn
 
+from genre_classifier.config.dataset import NUM_CLASSES
+
+CONSECUTIVE_CONV_CHANNELS = [1, 32, 64, 128, 256, 512]
 DROPOUT_RATE = 0.2
 KERNEL_SIZE = 3
 PADDING_TYPE = "same"
 STRIDE = 1
 HIDDEN_SIZE = 128
-NUM_CLASSES = 8
 
 
 class ConvolutionalLayersNumber(IntEnum):
@@ -16,13 +19,14 @@ class ConvolutionalLayersNumber(IntEnum):
 
 
 class MusicGenreCNN(nn.Module):
-    def __init__(self, num_conv_layers: ConvolutionalLayersNumber):
+    def __init__(self, num_conv_layers: ConvolutionalLayersNumber) -> None:
         super().__init__()
-        conv_channels = [1, 32, 64, 128, 256, 512]
         feature_layers = []
 
         for i in range(num_conv_layers):
-            conv_channels_in, conv_channels_out = conv_channels[i], conv_channels[i + 1]
+            conv_channels_in = CONSECUTIVE_CONV_CHANNELS[i]
+            conv_channels_out = CONSECUTIVE_CONV_CHANNELS[i + 1]
+
             conv_layer = nn.Conv2d(
                 conv_channels_in,
                 conv_channels_out,
@@ -48,11 +52,11 @@ class MusicGenreCNN(nn.Module):
         self.classifier = nn.Sequential(
             nn.Flatten(),
             nn.Dropout(DROPOUT_RATE),
-            nn.Linear(conv_channels[num_conv_layers], HIDDEN_SIZE),
+            nn.Linear(CONSECUTIVE_CONV_CHANNELS[num_conv_layers], HIDDEN_SIZE),
             nn.ReLU(),
             nn.Dropout(DROPOUT_RATE),
             nn.Linear(HIDDEN_SIZE, NUM_CLASSES),
         )
 
-        def forward(self, x):
-            return self.classifier(self.feature_extractor(x))
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        return self.classifier(self.feature_extractor(x.unsqueeze(1)))

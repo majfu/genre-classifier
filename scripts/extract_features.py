@@ -1,15 +1,16 @@
 import numpy as np
 
-from genre_classifier.features import CORRUPTED_FILES_IDS, create_spectrogram
-from genre_classifier.path_config import (
+from genre_classifier.config.dataset import CORRUPTED_FILES_IDS
+from genre_classifier.config.paths import (
     AST_BASED_SPECTROGRAMS_DIR,
     AUDIO_DIR_PATH,
     CNN_BASED_SPECTROGRAMS_DIR,
 )
-from genre_classifier.spectrogram_config import (
+from genre_classifier.config.spectrogram import (
     AST_EXTRACTION_CONFIG,
     CNN_EXTRACTION_CONFIG,
 )
+from genre_classifier.data.features import create_spectrogram
 
 
 def main() -> None:

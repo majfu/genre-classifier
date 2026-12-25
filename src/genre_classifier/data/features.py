@@ -2,40 +2,16 @@ from pathlib import Path
 
 import librosa
 import numpy as np
-import pandas as pd
 from numpy import ndarray
 
-from genre_classifier.path_config import LABELS_PATH, METADATA_PATH
-from genre_classifier.spectrogram_config import (
+from genre_classifier.config.spectrogram import (
     FeatureExtractionConfig,
     LogTransformType,
 )
 
-CORRUPTED_FILES_IDS = [133297, 98565, 98567, 98569, 99134, 108925]
-SUBSET = "small"
 PREEMPHASIS_COEFFICIENT = 0.97
 LOWEST_FREQUENCY_HZ = 20
 LN_TRANSFORM_EPSILON = 1.1920928955078125e-07
-
-
-def extract_subset_metadata() -> pd.DataFrame:
-    tracks = pd.read_csv(METADATA_PATH, header=[0, 1], low_memory=False, index_col=0)
-    small_fma = tracks[tracks[("set", "subset")] == SUBSET]
-
-    subset_metadata = pd.DataFrame(
-        {
-            "genre": small_fma[("track", "genre_top")],
-            "split": small_fma[("set", "split")],
-        }
-    )
-
-    return subset_metadata.drop(index=CORRUPTED_FILES_IDS)
-
-
-def create_labels_file() -> None:
-    subset = extract_subset_metadata()
-    subset.index.name = "track_id"
-    subset.to_csv(LABELS_PATH)
 
 
 def get_waveform(audio_path: Path, sr_hz: int, audio_len_samples: int) -> ndarray:
@@ -61,7 +37,7 @@ def apply_window(frames: ndarray, frame_len_samples: int) -> ndarray:
     return frames * window
 
 
-def pad_before_stft(windowed: ndarray, frame_len_samples: int, n_fft: int):
+def pad_before_stft(windowed: ndarray, frame_len_samples: int, n_fft: int) -> ndarray:
     if n_fft < frame_len_samples:
         raise ValueError("FFT size cannot be smaller than the frame length.")
     return librosa.util.fix_length(windowed, size=n_fft, axis=1)
