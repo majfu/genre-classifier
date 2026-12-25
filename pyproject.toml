@@ -34,6 +34,7 @@ exclude = ["src/genre_classifier/_vendor"]
 
 [tool.ruff.lint]
 select = [
+    "ANN",
     "E",
     "F",
     "W",
