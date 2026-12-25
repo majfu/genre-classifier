@@ -11,7 +11,9 @@ dependencies = [
     "librosa>=1.0.1",
     "matplotlib>=3.11.2",
     "pandas>=3.1.2",
+    "timm==0.4.5",
     "torch>=2.15.0",
+    "wget>=3.2",
 ]
 
 [build-system]
@@ -28,6 +30,7 @@ dev = [
 line-length = 88
 indent-width = 4
 target-version = "py314"
+exclude = ["src/genre_classifier/_vendor"]
 
 [tool.ruff.lint]
 select = [
@@ -61,3 +64,6 @@ indent-style = "space"
 
 [tool.ty.environment]
 python-version = "3.14"
+
+[tool.ty.src]
+exclude = ["src/genre_classifier/_vendor"]

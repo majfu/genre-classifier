@@ -21,3 +21,6 @@ data/spectrograms
 
 # ipynb
 .ipynb_checkpoints
+
+# AST pretrained AudioSet model
+pretrained_models

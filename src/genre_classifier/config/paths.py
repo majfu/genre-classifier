@@ -9,3 +9,5 @@ AST_BASED_SPECTROGRAMS_DIR = SPECTROGRAMS_DIR / "ast_based"
 METADATA_PATH = DATA_DIR / "fma_metadata" / "tracks.csv"
 AUDIO_DIR_PATH = DATA_DIR / "fma_small"
 LABELS_PATH = DATA_DIR / "labels.csv"
+
+AUDIOSET_MODEL_PATH = PROJECT_ROOT / "pretrained_models" / "audioset_10_10_0.4593.pth"
