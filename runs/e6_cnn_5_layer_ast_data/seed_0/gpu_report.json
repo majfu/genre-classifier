@@ -1,0 +1,7 @@
+{
+  "gpu_total_hours": 0.5512589671392278,
+  "training_hours": 0.521248302983036,
+  "validation_hours": 0.030010664156191826,
+  "epochs_ran": 34,
+  "peak_memory_gb": 8.152908325195312
+}
