@@ -1,0 +1,17 @@
+{
+  "model": "cnn_three_layer",
+  "spectrogram_type": "cnn",
+  "num_epochs": 50,
+  "lr": 0.001,
+  "weight_decay": 0.0001,
+  "output_dir": "/workspace/genre-classifier/runs/e1_lr_1e-3/seed_2",
+  "seed": 2,
+  "fragment_len": null,
+  "batch_size": 32,
+  "num_workers": 10,
+  "warmup_ratio": 0.0,
+  "scheduler": "constant",
+  "decay_start_epoch": 5,
+  "decay_rate": 0.85,
+  "early_stopping_patience": 10
+}
