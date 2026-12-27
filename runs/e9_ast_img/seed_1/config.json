@@ -1,0 +1,17 @@
+{
+  "model": "ast_img",
+  "spectrogram_type": "ast",
+  "num_epochs": 50,
+  "lr": 5e-05,
+  "weight_decay": 5e-07,
+  "output_dir": "/workspace/genre-classifier/runs/e8_ast_img/seed_1",
+  "seed": 1,
+  "fragment_len": 1024,
+  "batch_size": 32,
+  "num_workers": 10,
+  "warmup_ratio": 0.0,
+  "scheduler": "step_decay",
+  "decay_start_epoch": 5,
+  "decay_rate": 0.85,
+  "early_stopping_patience": 10
+}
